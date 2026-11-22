@@ -1,0 +1,26 @@
+/* Styles des pages ajoutées (Cotisations, Don, Profil). Complète base.css. */
+.page{display:grid;gap:22px;padding-top:22px}
+.page .intro{margin-bottom:0}
+.page .late-note{margin:14px 0 0}
+.tabs{display:inline-flex;gap:3px;padding:4px;margin:2px 3px 6px;background:#f0f2ef;border-radius:12px}
+.tabs button{border:0;background:transparent;color:#445247;font-size:12px;font-weight:750;padding:7px 12px;border-radius:9px}
+.tabs button.active{background:var(--green-900);color:#fff}
+.form-panel{padding:20px 17px;display:grid;gap:20px;max-width:560px}
+.form-help{margin:0;font-size:13px;line-height:1.6;color:#59635b}
+.field{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+.field legend,.field-label{font-size:12px;font-weight:780;color:#26352b;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #D6E3D8;background:#fff;color:var(--green-800);font-size:13px;font-weight:760;padding:10px 14px;border-radius:12px;min-height:42px}
+.chip.active{background:var(--green-900);border-color:var(--green-900);color:#fff}
+.input{width:100%;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid #D6E3D8;border-radius:12px;padding:11px 13px;min-height:46px}
+textarea.input{resize:vertical}
+.input:focus-visible{outline:3px solid var(--gold-600);outline-offset:2px}
+.field-error{margin:0;font-size:11px;color:#8F4D0C}
+.btn.full{width:100%}
+.profile-head{display:flex;align-items:center;gap:16px}
+.profile-head .avatar{width:72px;height:72px;border-color:var(--gold-500);box-shadow:none}
+.profile-head h2{font-size:22px;margin:0 0 8px}
+.profile-actions{display:grid;gap:10px;max-width:560px}
+.btn-outline.danger{color:#8a2d1c;border-color:#efd0c9}
+.btn-outline.danger:hover{background:#fdf3f1}
+@media(min-width:700px){.form-panel,.profile-actions{max-width:560px}}

@@ -1,0 +1,114 @@
+/* Thème « nuit émeraude » : chargé après base.css et pages.css, il en remplace les couleurs et les formes.
+   Pour changer l'ambiance, modifiez uniquement les variables ci-dessous. */
+:root{
+  --bg:#0A1810;--surface:#12261A;--surface-2:#193323;--line:#26442F;
+  --text:#F4EFDF;--muted:#9FB6A6;--gold:#E4BB4A;--gold-deep:#B8902A;--mint:#6FD39A;--on-gold:#1A1405;
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Plus Jakarta Sans',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font-body)}
+.screen{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.screen{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}}
+h2{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+
+/* Barre du haut */
+.app-header{background:var(--bg);border-bottom:1px solid var(--line)}
+.brand-mark{border-radius:50%;border-color:var(--gold);color:var(--gold);background:transparent}
+.brand-name{font-family:var(--font-display);font-weight:600;letter-spacing:.16em}
+.brand-sub{color:var(--muted)}
+.header-label{color:var(--muted)}
+
+/* Carte de membre */
+.card-heading,.card-index,.flip-hint{color:var(--muted)}
+.flip-card,.flip-inner{border-radius:26px}
+.flip-inner{box-shadow:0 26px 40px -18px rgba(0,0,0,.7),0 0 0 1px rgba(228,187,74,.18)}
+.card-face{border-radius:26px;border-color:rgba(228,187,74,.55);background:linear-gradient(140deg,#14472A 0%,#0C2B18 58%,#2B2A11 135%)}
+.card-back{background:linear-gradient(140deg,#0C2B18 0%,#14472A 70%,#2B2A11 140%)}
+.card-person h1{font-family:var(--font-display);font-weight:600}
+.status-badge.paid{background:rgba(111,211,154,.16);color:var(--mint)}
+.status-badge.late{background:rgba(240,178,90,.18);color:#F5C06E}
+.avatar{border-color:var(--gold)}
+
+/* Sections et listes */
+.section-overline{color:var(--mint)}
+.intro-note,.payment-date,.identity-label,.contribution-empty{color:var(--muted)}
+.panel{background:var(--surface);border-color:var(--line);box-shadow:none}
+.payment-row{border-top-color:var(--line)}
+.date-tile{background:var(--surface-2)}
+.date-tile .date-day{color:var(--gold)}
+.date-tile .date-month{color:var(--muted)}
+.payment-type,.identity-value{color:var(--text)}
+.payment-status{color:var(--mint)}
+.payment-status.pending{color:#F5C06E}
+.receipt-btn{background:var(--surface-2);color:var(--mint)}
+.receipt-btn:hover{background:var(--line)}
+.receipt-btn.no-receipt{background:var(--surface-2);color:var(--muted)}
+.identity-item{border-bottom-color:var(--line)}
+.identity-value.category{background:rgba(111,211,154,.12);color:var(--mint)}
+.due-subtext{color:#E6C46A}
+.late-note{background:rgba(228,187,74,.1);border-color:rgba(228,187,74,.35);color:#F0D78A}
+
+/* Boutons */
+.btn-outline{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-outline:hover{background:var(--surface-2)}
+.btn-gold{background:var(--gold);color:var(--on-gold);border-color:var(--gold-deep);box-shadow:none}
+.btn-outline.danger{color:#F4A29A;border-color:#5A2E2A}
+.btn-outline.danger:hover{background:#2A1614}
+.link-btn{background:none;border:0;color:var(--muted);font-size:12px;font-weight:700;text-decoration:underline;padding:6px 2px}
+
+/* Cartes de cotisation */
+.contribution-card{background:var(--surface-2);border-color:var(--line);color:var(--text)}
+.contribution-card.gold{background:#2A2A12;border-color:rgba(228,187,74,.4)}
+.contribution-icon{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--mint)}
+.gold .contribution-icon{color:var(--gold)}
+.contribution-cta{background:var(--mint);color:#07200F}
+.gold .contribution-cta{background:var(--gold);color:var(--on-gold)}
+
+/* Barre du bas flottante */
+.bottom-nav{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;max-width:460px;margin:0 auto;transform:none;
+  background:rgba(18,38,26,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 36px rgba(0,0,0,.5);padding:0}
+.nav-inner{min-height:64px}
+.nav-link{color:var(--muted)}
+.nav-link.selected{color:var(--gold)}
+.nav-link.selected::before{top:auto;bottom:6px;width:5px;height:5px;border-radius:50%}
+.toast{bottom:calc(98px + env(safe-area-inset-bottom,0px));background:var(--gold);color:var(--on-gold)}
+
+/* Fenêtres */
+.modal{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.modal p{color:var(--muted)}
+.modal .summary{background:var(--surface-2);color:var(--text)}
+.modal .caution{background:rgba(228,187,74,.1);color:#F0D78A}
+.close{background:var(--surface-2);color:var(--text)}
+
+/* Formulaires */
+.tabs{background:var(--surface-2)}
+.tabs button{color:var(--muted)}
+.tabs button.active{background:var(--gold);color:var(--on-gold)}
+.form-help{color:var(--muted)}
+.field legend,.field-label{color:var(--text)}
+.chip{background:transparent;border-color:var(--line);color:var(--text)}
+.chip.active{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.input{background:var(--surface-2);border-color:var(--line);color:var(--text)}
+.input::placeholder{color:#6F8A78}
+.input[aria-invalid="true"]{border-color:#F5C06E}
+.field-error{color:#F5C06E}
+
+/* Profil et connexion */
+.profile-head h2{font-size:24px}
+.avatar-edit{display:flex;align-items:center;gap:16px}
+.avatar-edit .avatar{width:76px;height:76px}
+.avatar-edit-actions{display:grid;justify-items:start;gap:4px}
+.avatar-edit-actions .btn{min-height:42px}
+.login{min-height:100vh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}
+.login-card{width:100%;max-width:400px;display:grid;gap:20px}
+.login-title{font-family:var(--font-display);font-size:30px;font-weight:600;margin:0 0 6px}
+
+/* Finitions */
+.nav-link{text-decoration:none}
+.payments-list{margin-top:0}
+.payments-list .payment-row:first-child{border-top:0}
+
+/* Connexion / inscription */
+.auth-switch{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.auth-switch .link-btn{color:var(--gold);font-size:13px}
