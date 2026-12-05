@@ -6,13 +6,11 @@ import Accueil from './pages/Accueil.jsx'
 import Cotisations from './pages/Cotisations.jsx'
 import Don from './pages/Don.jsx'
 import Profil from './pages/Profil.jsx'
-import Login from './pages/Login.jsx'
-import Register from './pages/Register.jsx'
 import { useAuth } from './auth.jsx'
 import { payments, contributions } from './data/mock.js'
 
 function Layout() {
-  const { member, updateMember, logout } = useAuth()
+  const { member, updateMember } = useAuth()
   const [toastText, setToastText] = useState('')
   const timer = useRef(null)
   const toast = useCallback((text) => {
@@ -22,7 +20,7 @@ function Layout() {
   }, [])
 
   // payments et contributions : à remplacer par vos appels API.
-  const ctx = { member, updateMember, logout, payments: member.isNew ? [] : payments, contributions, toast }
+  const ctx = { member, updateMember, payments: member.isNew ? [] : payments, contributions, toast }
 
   return (
     <div className="screen">
@@ -35,13 +33,6 @@ function Layout() {
 }
 
 export default function App() {
-  const { authed } = useAuth()
-  const [mode, setMode] = useState('login')
-  if (!authed) {
-    return mode === 'register'
-      ? <Register onSwitch={() => setMode('login')} />
-      : <Login onSwitch={() => setMode('register')} />
-  }
   return (
     <Routes>
       <Route element={<Layout />}>

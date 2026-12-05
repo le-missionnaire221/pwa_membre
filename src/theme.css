@@ -103,17 +103,12 @@ h2{font-weight:800}
 .field-error{color:var(--amber)}
 .avatar{border-color:var(--primary)}
 
-/* Profil, connexion, inscription */
+/* Profil */
 .profile-head h2{font-size:24px}
 .avatar-edit{display:flex;align-items:center;gap:16px}
 .avatar-edit .avatar{width:76px;height:76px}
 .avatar-edit-actions{display:grid;justify-items:start;gap:4px}
 .avatar-edit-actions .btn{min-height:42px}
-.login{min-height:100vh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}
-.login-card{width:100%;max-width:400px;display:grid;gap:20px}
-.login-title{font-size:30px;font-weight:800;margin:0 0 6px}
-.auth-switch{margin:0;text-align:center;font-size:13px;color:var(--muted)}
-.auth-switch .link-btn{font-size:13px}
 
 /* Page Don : logo du Daara en arrière-plan */
 .don-hero{position:relative;isolation:isolate;background:var(--bg);min-height:calc(100dvh - 190px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 8px;overflow:hidden}

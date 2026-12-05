@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import Avatar from '../components/Avatar.jsx'
-import Modal from '../components/Modal.jsx'
 import { fileToAvatar } from '../utils.js'
 
 const validate = (f) => {
@@ -13,11 +12,10 @@ const validate = (f) => {
 }
 
 export default function Profil() {
-  const { member, updateMember, logout, toast } = useOutletContext()
+  const { member, updateMember, toast } = useOutletContext()
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState(member)
   const [errors, setErrors] = useState({})
-  const [confirmLogout, setConfirmLogout] = useState(false)
   const fileRef = useRef(null)
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
@@ -102,15 +100,7 @@ export default function Profil() {
 
       <div className="profile-actions">
         <button type="button" className="btn btn-outline" onClick={startEdit}>Modifier mes informations</button>
-        <button type="button" className="btn btn-outline danger" onClick={() => setConfirmLogout(true)}>Se déconnecter</button>
       </div>
-
-      {confirmLogout && (
-        <Modal title="Se déconnecter ?" closeLabel="Rester connecté" onClose={() => setConfirmLogout(false)}>
-          <p>Vous devrez saisir à nouveau votre numéro de membre et votre mot de passe.</p>
-          <button type="button" className="btn btn-gold" onClick={logout}>Se déconnecter</button>
-        </Modal>
-      )}
     </main>
   )
 }
